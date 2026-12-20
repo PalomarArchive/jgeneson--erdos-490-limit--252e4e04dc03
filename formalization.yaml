@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A limit for sets with distinct products"
+  description: >-
+    Choose rows and columns from the multiplication table on 1 through N
+    so that the entries at their intersections are distinct. Let M(N) be
+    the largest possible number of entries. We prove that M(N) log(N) / N²
+    tends to a positive real limit. The theorem selected for comparison
+    asks only for existence. We do not determine the value of the limit.
+  authors: ["Jesse Geneson"]
+  responsible_maintainers: ["Jesse Geneson"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "11N25"]
+
+sources:
+  - title: "A limit for sets with distinct products"
+    authors: ["Jesse Geneson"]
+    type: "paper"
+    relationship: "formalizes"
+    id: "https://www.researchgate.net/publication/419611400_A_limit_for_sets_with_distinct_products"
+    location: "ResearchGate preprint, December 2026, Theorem 1 and Sections 2–6"
+    note: >-
+      The paper and the Lean proof were developed together. Theorem 1 gives
+      existence and positivity. The statement selected for comparison asks
+      only for existence.
+  - title: "Erdős Problem 490"
+    authors: ["The Formal Conjectures Authors"]
+    type: "other"
+    relationship: "other"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/490.lean#L62-L73"
+    location: "Erdos490.erdos_490.variants.limit"
+    note: "The theorem name and statement are reproduced verbatim. The proof is new to this development."
+  - title: "Extremal problems in number theory"
+    authors: ["Paul Erdős"]
+    type: "paper"
+    relationship: "background"
+    id: "https://users.renyi.hu/~p_erdos/1972-05.pdf"
+    location: "Proceedings of the Number Theory Conference, Boulder (1972), 80–86, p. 81, (2)"
+    note: "The question about the limit and its value."
+  - title: "On multiplicative representations of integers"
+    authors: ["Paul Erdős", "A. Szemerédi"]
+    type: "paper"
+    relationship: "background"
+    id: "https://doi.org/10.1017/S144678870001925X"
+    location: "Journal of the Australian Mathematical Society, Series A 21 (1976), 418–427, pp. 421–423"
+    note: "Counting pairs of quotients and separating primes."
+  - title: "On a problem of P. Erdős"
+    authors: ["Endre Szemerédi"]
+    type: "paper"
+    relationship: "background"
+    id: "https://doi.org/10.1016/0022-314X(76)90003-2"
+    location: "Journal of Number Theory 8 (1976), 264–270"
+    note: "The order bound for M(N). We prove a sufficient upper bound in the project."
+  - title: "Erdős Problem 490, limit variant, reduction R1"
+    authors: ["Burntgogi"]
+    type: "web discussion"
+    relationship: "background"
+    id: "https://lefttosolve.com/p/Erdos490.erdos_490.variants.limit"
+    location: "Left to Solve, November 28, 2026, PR 11241, H1 and H2"
+    note: >-
+      Proposed separation and transfer with a uniform bound on the product
+      of the small prime factors of each retained integer, counted with
+      multiplicity. We allow arbitrarily large such products.
+  - title: "A natural probabilistic model on the integers and its relation to Dickman-type distributions and Buchstab's function"
+    authors: ["Ross G. Pinsky"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/1606.02965"
+    location: "Proposition 1, p. 5 of the preprint"
+    note: "Reciprocal weights and independent geometric prime exponents."
+  - title: "On the amount of dependence in the prime factorization of a uniform random integer"
+    authors: ["Richard Arratia"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/1305.0941"
+    location: "Section 3.4.1, pp. 22–23 of the arXiv version"
+    note: "Geometric and Poisson counts and the assignment of intervals to primes."
+  - title: "Lectures on the Poisson Process"
+    authors: ["Günter Last", "Mathew Penrose"]
+    type: "book"
+    relationship: "background"
+    location: "Cambridge University Press, 2017, Chapters 3–5"
+    note: "The Poisson sum and the Mecke equation."
+
+related_formalizations:
+  - id: "https://lefttosolve.com/p/Erdos490.erdos_490.variants.limit"
+    relationship: "other"
+    note: >-
+      Burntgogi's conditional reduction asks for a uniform bound on
+      smooth parts. We use neither the reduction as a premise nor its code.
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos490.lean#L38"
+    relationship: "other"
+    note: >-
+      This proof gives an upper bound for the adjacent statement erdos_490.
+      We prove an upper bound here as part of the proof of convergence.
+
+status:
+  scope: >-
+    All proofs, including the prime estimates, are unconditional.
+    The proof modules and Solution have no placeholders. Challenge
+    imports only Mathlib and contains one deliberate statement placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: >-
+        Codex assisted with exploring and developing proofs, searching the
+        literature, writing and checking Lean code, and preparing the manuscript.
+
+fidelity:
+  divergences: >-
+    The comparison in Lemma 12 holds for every K at least 2. Lean proves
+    Theorem 1 with a weaker lower bound of 1/256 in place of the bound
+    of one discussed in the paper. The deletion estimate has exponent
+    -1/4 in place of -1/2. We prove the convergence of the normalizing
+    product divided by log N without evaluating its limit. A qualitative
+    estimate for reciprocal primes and a cutoff tending to zero sufficiently
+    slowly replace the explicit prime estimates. Lean sums the smooth
+    weights before averaging over the other prime factors. Lemma 6 uses
+    an interval probability. Lean uses a variation bound for the same
+    mixture. For the targets in Lemma 8 the paper uses a shrinking
+    interval. Lean fixes the tolerance and proves the bounds for all
+    sufficiently large sizes. The shift threshold in Lemma 11 is chosen
+    from the continuity estimate in Lean.
+    These changes introduce no additional hypotheses.
+
+alignment:
+  namespace: "Erdos490"
+  statements:
+    - source: "Formal Conjectures, Problem 490, limit variant"
+      lean: "Erdos490.erdos_490.variants.limit"
+      module: "Solution"
+    - source: "Theorem 1"
+      lean: "Erdos490.positive_limit"
+      module: "Erdos490.Passage"
+    - source: "Section 1, the unrestricted maximum"
+      lean: "Erdos490.sup_eq_M"
+      module: "Erdos490.Maximum"
+    - source: "Section 2, separation of the primes"
+      lean: "Erdos490.separate_large_primes"
+      module: "Erdos490.Blocks"
+    - source: "Lemma 3, simultaneous counts"
+      lean: "Erdos490.colorSize_attained"
+      module: "Erdos490.Fibers"
+    - source: "Lemma 3, comparison with the unrestricted maximum"
+      lean: "Erdos490.approximate_by_colors"
+      module: "Erdos490.Comparison"
+    - source: "Section 3.2, the sum of the reciprocal weights"
+      lean: "Erdos490.fiberMass_eq"
+      module: "Erdos490.FibersProfile"
+    - source: "Lemma 4, exact density factor"
+      lean: "Erdos490.colorSize_factor"
+      module: "Erdos490.FibersDensity"
+    - source: "Section 4, reciprocal primes"
+      lean: "Erdos490.Primes.reciprocal_real"
+      module: "Erdos490.PrimesFinal"
+    - source: "Lemma 5, control of the small shift"
+      lean: "Erdos490.mixedDensity_tail_strong"
+      module: "Erdos490.CDFTail"
+    - source: "Lemma 6, distribution functions and densities"
+      lean: "Erdos490.mixedDensity_jumpLaw_sub_le"
+      module: "Erdos490.CDF"
+    - source: "Lemma 8, equation (3)"
+      lean: "Erdos490.Color.weighted_law"
+      module: "Erdos490.FourierDensity"
+    - source: "Lemma 8, the weighted expectation"
+      lean: "Erdos490.Color.completion_identity"
+      module: "Erdos490.Completion"
+    - source: "Lemma 8, the error near one"
+      lean: "Erdos490.Color.completion_bounds"
+      module: "Erdos490.Completion"
+    - source: "Lemmas 7 and 8, the two target bounds"
+      lean: "Erdos490.mixed_targets_eventually"
+      module: "Erdos490.TargetEstimates"
+    - source: "Lemma 9, the Fourier bound"
+      lean: "Erdos490.fourier_tail"
+      module: "Erdos490.FourierDecay"
+    - source: "Lemma 10"
+      lean: "Erdos490.Color.continuity_estimate"
+      module: "Erdos490.FourierContinuity"
+    - source: "Lemma 11, control of the additional blue jumps"
+      lean: "Erdos490.Color.blue_lower"
+      module: "Erdos490.TransferShift"
+    - source: "Lemma 12"
+      lean: "Erdos490.transfers"
+      module: "Erdos490.Passage"
+    - source: "Section 6, proof of Theorem 1 from Lemma 12"
+      lean: "Erdos490.convergence_of_transfer"
+      module: "Erdos490.Comparison"
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Two independent Codex referee agents"]
+  notes: >-
+    The referees checked the formal statement against the limit variant,
+    reviewed the code against the paper and checked the differences in
+    estimates. No human review of the Lean code or external peer review
+    is claimed.
